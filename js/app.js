@@ -108,6 +108,7 @@
       var links = p.live ? '<a class="pill-btn ghost sm" href="' + esc(p.live) + '" target="_blank" rel="noopener">' + ico("i-globe") + " Live View</a>" : "";
       if (p.pdf) links += '<button class="pill-btn ghost sm" type="button" data-view-pdf="' + esc(p.pdf) + '" data-title="' + esc(p.title) + '">' + ico("i-file-pdf") + " View PDF</button>";
       var hasGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
+      if (hasGallery) links += '<button class="pill-btn ghost sm" type="button" data-view-gallery="' + esc(JSON.stringify(p.gallery)) + '" data-title="' + esc(p.title) + '">' + ico("i-folder-open") + " View Images</button>";
       var clickable = hasGallery
         ? ' data-gallery="' + esc(JSON.stringify(p.gallery)) + '" data-title="' + esc(p.title) + '" role="button" tabindex="0" aria-label="Open ' + esc(p.title) + ' screenshots"'
         : p.pdf ? ' data-pdf="' + esc(p.pdf) + '" data-title="' + esc(p.title) + '"' : "";
@@ -202,6 +203,11 @@
     var pdfButton = e.target.closest("[data-view-pdf]");
     if (pdfButton) {
       openPdf(pdfButton.dataset.viewPdf, pdfButton.dataset.title);
+      return;
+    }
+    var galleryButton = e.target.closest("[data-view-gallery]");
+    if (galleryButton) {
+      openGallery(JSON.parse(galleryButton.dataset.viewGallery), galleryButton.dataset.title);
       return;
     }
     var card = e.target.closest(".project[data-pdf], .project[data-gallery]");
