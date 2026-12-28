@@ -139,7 +139,7 @@ window.SITE = {
     { title: "Gym Members Record Management System", category: "PDF Documentation",
       image: "assets/images/gym.png", live: "", pdf: "assets/pdf/IT2BGroup5 - Proposal.pdf" },
     { title: "Barangay Clearance And Certification System", category: "Web development",
-      image: "assets/images/admin.png", live: "", pdf: "assets/images/barangay/admin/Tipanero_IanJayKyle_D..pdf",
+      image: "assets/images/admin.png", live: "", pdf: "",
       gallery: [
         "assets/images/barangay/user/register.png",
         "assets/images/barangay/user/usertype.png",
